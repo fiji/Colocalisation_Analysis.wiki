@@ -1,25 +1,22 @@
 What is this document for?
 
-(Moved from google docs page 
-https://docs.google.com/document/d/1bEJyXdGyKx4J_G6WlsABpcl3cn-kI5CQs57qU-3Gx7Y
-Which is replaced by this page from july 2015)
+_Moved from [google docs page](https://docs.google.com/document/d/1bEJyXdGyKx4J_G6WlsABpcl3cn-kI5CQs57qU-3Gx7Y), which is replaced by this page from july 2015._
 
-
-This is a design and discussion doc for [[Coloc_2]] -  the next generation Colocalization analysis tool for Fiji/imageJ2
+This is a design and discussion doc for [Coloc 2](http://imagej.net/Coloc_2) -  the next generation Colocalization analysis tool for Fiji/imageJ2
 It needs a bunch of tidying up and use of wiki markup....
 
 Here we outline a description of features and old/depreciated/current implementations of ImageJ1 colocalization analysis plugins (Colocalization Threshold, Colocalization Test, JaCOP, etc.). 
-We also store a wish list of desired features for [[Coloc_2]] -  the next generation Colocalization analysis tool for Fiji/ImageJ2
+We also store a wish list of desired features for [Coloc 2](http://imagej.net/Coloc_2) -  the next generation Colocalization analysis tool for Fiji/ImageJ2
 which uses the new imglib generic image data container.  
 
 
 Instructions for Editing:
 Its a wiki, go for it. Sign up for an account on Fiji.sc to be able to edit. 
 
-=To Do list for [[Coloc_2]] plugin:=
+# To Do list for [Coloc 2](http://imagej.net/Coloc_2) plugin:
 
 
-==Merge with JaCoP?????==
+## Merge with JaCoP?????
 
 Combine forces with JaCoP developers, as there is much duplicated functionality, and lots of good ideas in JaCoP - should merge the two projects into 1 - Dan should contact the developers, see http://imagejdocu.tudor.lu/doku.php?id=plugin:analysis:jacop_2.0:just_another_colocalization_plugin:start#changelog
 and also Oliver Burri at EPFL who wrote told for JaCoP automation: 
@@ -51,7 +48,7 @@ I made a quick documentation to help you get started
 https://drive.switch.ch/public.php?service=files&t=7c814b8369803ddbf07279596a5186ed
 
 
-==Standardisation of output format:==
+## Standardisation of output format:
 What goes in the PDF output file? And how:
 
 Images:
@@ -81,7 +78,7 @@ Text:
 	e) populations of pixel values for each channel are far from Gaussian distribution?
 		meaning assumptions for Pearsons r do not hold?
 
-==Standardisation of threshold calculation methods==
+## Standardisation of threshold calculation methods
 Lots of folks want to use manual thresholds, which is dangerous for reasons that are hopefully obvious:
 not robust against variations in image/staining/dye/laser/lamp/etc intensity, detector zero offset, illumination power etc.)
 Costes' autothreshold is a nice method, but sometimes folks seem to think the need something a little less strict, as they feel it sets the thresholds too high, or vice versa. 
@@ -91,8 +88,8 @@ Mean minus 2 or 3 standard deviations
 or some other histogram method like Otsu etc.
 Is this discussed in the literature... eg. Costes paper?
 
-==Bugs/Missing Features:==
-===GUI===
+## Bugs/Missing Features:
+### GUI
 		Proper GUI - (probably done in swing?)
 Make a proper GUI to replace the prototype singlewindowdisplay GUI
 	Could look a bit like JACoP - with user warnings for missing required info
@@ -124,7 +121,7 @@ Pearson/Manders?)
 Write Docs on Fiji wiki (Dan) 
 
 
-===Algorithms===
+### Algorithms
 
 Spearman's rank correlation coefficient
 			http://en.wikipedia.org/wiki/Spearman_correlation 
@@ -140,7 +137,7 @@ Fixed: Update image result so its not black until you choose another result imag
 
 Fixed: Thresholded Manders can give values > 1, this must be a bug (Fixed). Use dataset Btn2deltaNLSGFP_Sis1mCh9_RDR_D3D.dv or an area of the clown’s face that is bright.
 
-=Notes from the literature:=
+# Notes from the literature:
 
 Manders et al 1993
 J Microscopy. Vol 169 pt3 march 1993 pp 375-382 
@@ -202,9 +199,9 @@ https://sites.google.com/site/colocalizationcolormap/home
 nMDP and Icorr  measurements? What advantages do these have? 
 							
 
-=Features of ImageJ1/depreciated/current plugins (not Coloc_2)=
+# Features of ImageJ1/depreciated/current plugins (not Coloc_2)
 
-==JACoP:==
+## JACoP:
 -The Pearson correlation includes 0-0 pairs. 
 -Problem- In Costes P-Value test, it DOES shuffle existing image info - but randomised image is created destructively so info is not the same as in the original image?
 -No manual thresholds for Pearsons, only costes auto threshold (this is likely a good thing) 
@@ -214,7 +211,7 @@ thresholds in JACoP are exclusive(>).
 -For K1, K2, and Manders' Overlap JACoP will only include pixels that are above threshold for both channels when thresholds are applied. This includes the numerator values (A*B) and the denominator values (A^2 and B^2). 
 Problem: For A^2 and B^2 all pixels above threshold in the single channel should be counted, only counting pixels above threshold in both channels provides an artificially high overlap coefficient. 
 
-==Colocalization Threshold:==
+## Colocalization Threshold:
 It seems it works faster than JACoP. 
 I tried it with a very noisy image and could not calculate any threshold (JACoP did it).
 16 bit data now working properly for coloc map in latest Fiji version (overflow fixed in creation of RGB image)
@@ -230,7 +227,7 @@ http://www.macbiophotonics.ca/imagej/colour_analysis.htm#6.3 Colocalisation Thre
 					as per Costes personal comunication. 
 
 
-==Colocalisation Test:==
+## Colocalisation Test:
 Calculates Pearsons coeff P-value for Costes, Fay and Van Steensel methods of image randomisation. 
 	Problem- As per the name of the method in the GUI selection, Costes Approximation, it doesnt shuffle existing image info - but creates a new random image with "similar" but not the same info to the original image
 		this is similar to what Imaris does, but its not what Costes describes. 
@@ -241,7 +238,7 @@ Colocalization Finder:
 	but setting threshold manually s the way to a subjectivity disaster - since you get what you think you want, not what is there. 
 
 
-==ICA plugin:==
+## ICA plugin:
 The Pearson correlation DOES NOT include 0-0 pairs.
 -Can have manual thresholds for Pearsons. 
 -Thresholded ICQ avaialble
@@ -249,13 +246,13 @@ The Pearson correlation DOES NOT include 0-0 pairs.
 -ICA calculates M1 by calculating the sum of all ch1 pixels that overlap with ch2 pixels > ch2 threshold divided by the sum of all ch1 pixels; the minimum threshold ('use threshold' unchecked) is 1.
 	This sounds wrong? Comments? - I agree, JACoP v.2 seems to be appropriate for M1 & M2, I believe it was corrected to its current state from this method (Bryan).
 
-==PSC Colocalization plugin:== 
+## PSC Colocalization plugin:
 	-provides Pearson and Spearman coefficients.
 	-seems to only work on single slices, not stacks. 	
 http://www.nature.com/nprot/journal/v3/n4/full/nprot.2008.31.html
  
  
-==CDA Algorithm for Colocalization:(Veronica)==
+## CDA Algorithm for Colocalization:(Veronica)
  
 To quantify true and random colocalization based on image correlation spectroscopy in combination with Manders Colocalization Coefficients.
  	
@@ -266,14 +263,14 @@ To quantify true and random colocalization based on image correlation spectrosco
 	    (Dan) By Radial shift do they mean that the image is translated in x, and wraps around to the left when it falls of the right side?
 
 
-==Colocalization ColorMap (Dan)==
+## Colocalization ColorMap (Dan)
 http://sites.google.com/site/colocalizationcolormap/home
 	Colour the image at each pixel by its correlation value. Nice alternative to a grey scale average intensity for both channels coloc map. 
 	Or by its product of differences from mean per channel
 
 
 
-==List of discrepancies between plugins sharing the "same" feature:==
+## List of discrepancies between plugins sharing the "same" feature:
 
 From Bryan:
 The following are some differences I believe exist:
@@ -286,10 +283,10 @@ The following are some differences I believe exist:
 
 
 
-=Next Gen Coloc Tool, [[Coloc_2]], for ImageJ2/imglib:
+# Next Gen Coloc Tool, [Coloc 2](http://imagej.net/Coloc_2), for ImageJ2/imglib:
 A Wish List / Design:=
 
-==Speed== 
+## Speed
 It needs to be able to process gigabytes of data in a reasonable time (less than the time taken to collect the images)
 Multithreaded where appropriate
 Costes P-Value statistical test is a same instruction  - multiple data (each randomised image) problem and so is paralleleisable at that level.
@@ -326,7 +323,7 @@ Then the least squares regression will be more valid? We might avoid some numeri
 (Dan) doesnt this also assume the mean intensity means something... that it's a Gaussian distribution of intensities... but its usually not! cf. Spearmann correlation.  
  
 
-==What methods / statistics to include/output==
+## What methods / statistics to include/output
 
 Pearsons-full image (no thresholds) 
 Pearsons-colc (above/within thresholds)
@@ -352,17 +349,17 @@ but patent applied for... not perhaps a problem
 but its an old idea from Spearmann anyway?)	
 Mutual information / entropy? As suggested by Stephan Preibisch / Johannes Schindelin
 
-==Costes P-Value test==
+## Costes P-Value test
 
  - randomisation (Should be parallelizable and as fast or faster than in Coloc Test plugin (which is not the right way anyhow?))
 Spearmann Rank and Kendall_tau_rank_correlation_coefficient (look at wikipedia). 
 
-==Object based methods== 
+## Object based methods
 as in JACoP
 These require robust object segmentation, which is an art in itself and very dependent on the nature od the images. 
 maybe provide tools for coloc/overlap analysis of binary/segmented/labelled images?
 
-==Use ImgLib==
+## Use ImgLib
 
  (actually need to use imglib2 - done)
 The next generation of ImageJ see http://imagejdev.org/  (aka imagej2) is using imglib as its core. 
@@ -374,7 +371,7 @@ Imglib uses cursors for traversing the data and getting values from it.
 It is n dimensional!
 
 
-==GUI==
+## GUI
 
 Multiple pane/tab? As per JACoP helps the user through the correct setting of parameters etc. 
 The "red options must be checked before OK" at idea is good from JACoP
@@ -384,7 +381,7 @@ Make results as a pdf page suitable for submission as supp. info with little mod
 including all input image thumbnails, scatter plots, merg images, coloc maps, parameters and results/statistics. 
 Multiple output options would be beneficial: text, spreadsheet, SQL/database file
 
-==About the results:==
+## About the results:
  
 What do you think of including a Ch1:Ch2 ratio calculation as in Manders’ coefficients plugin? 
 	If this value is not close to 1 then Pearson, and Overlap values will be affected (also Spearman coefficient?).
@@ -396,7 +393,7 @@ Maybe this is not very useful, but I have found people who prefer color scatterp
 An image with colocalized pixels (like the one in Colocalization Threshold plugin) would also be appreciated.
  
 
-==Background Correction:==
+## Background Correction:
  
 What do you think about implementing a background correction method in the plugin? I apply one with these plugins (usually the rolling ball algorithm) before image processing because most authors recommend it.
 	(Dan) rolling ball is not a good plan here. One should know the CCD offset or the PMT offset from the Image Histogram, or mean of a blank/background area of image. Then subtract that. Rolling ball can be way too harsh: one might loose real info from the bottom end of the intensity range.  
@@ -410,11 +407,12 @@ Background subtraction is then a good idea, but I vote for putting it in a separ
 - subtract histogram mode (would this work when the background dominates?)
 
 
-==Region of interest==
+## Region of interest
 It seems that a biologically relevant ROI is absolutely key to using these methods (esp % pixel or intensity measures), to keep the result specific to the biology, with out killing them with background junk. 
 Should a ROI or Mask image choice be forced on the user so they don't blindly throw in the whole image will all its background to interfere with the maths?
 We can use ROI manager  and a 2D or 3D mask image (well done TOM), as well as a selected ImageJ ROI in either input image.    
 
-==STUFF that needs to be put in the right place above==
+## STUFF that needs to be put in the right place above
 
 EMPTY right now
+
