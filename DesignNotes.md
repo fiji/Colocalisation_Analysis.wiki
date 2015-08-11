@@ -273,18 +273,16 @@ http://sites.google.com/site/colocalizationcolormap/home
 ## List of discrepancies between plugins sharing the "same" feature:
 
 From Bryan:
+
 The following are some differences I believe exist:
--ICA allows you to place a threshold on ICQ, JACoP does not.
--ICA does not include pixels less than one when calculating the mean for each channel (n = total pixels - zero pixels), while JACoP does (n = total pixels).
--ICA does not include zero-zero pairs in calculation of the ICQ ((positive ICQ pairs)/(total pairs - zero/zero pairs)), JACoP does (positive ICQ pairs/total pairs)
--JACoP normalizes the intensity range of each pixel to 0-1 ((A[i] - Amin)/Amax) prior to calculating ICQ value for each pair , this will skew your data slightly if Amin is not 0.
-- different use of exclusive (<) and inclusive thresholds (<=)
+* ICA allows you to place a threshold on ICQ, JACoP does not.
+* ICA does not include pixels less than one when calculating the mean for each channel (n = total pixels - zero pixels), while JACoP does (n = total pixels).
+* ICA does not include zero-zero pairs in calculation of the ICQ ((positive ICQ pairs)/(total pairs - zero/zero pairs)), JACoP does (positive ICQ pairs/total pairs)
+* JACoP normalizes the intensity range of each pixel to 0-1 ((A[i] - Amin)/Amax) prior to calculating ICQ value for each pair , this will skew your data slightly if Amin is not 0.
+* different use of exclusive (<) and inclusive thresholds (<=)
 
 
-
-
-# Next Gen Coloc Tool, [Coloc 2](http://imagej.net/Coloc_2), for ImageJ2/imglib:
-A Wish List / Design:=
+# Next Gen Coloc Tool, [Coloc 2](http://imagej.net/Coloc_2), for ImageJ2/imglib: a Wish List / Design:
 
 ## Speed
 It needs to be able to process gigabytes of data in a reasonable time (less than the time taken to collect the images)
@@ -415,4 +413,5 @@ We can use ROI manager  and a 2D or 3D mask image (well done TOM), as well as a 
 ## STUFF that needs to be put in the right place above
 
 EMPTY right now
+
 
