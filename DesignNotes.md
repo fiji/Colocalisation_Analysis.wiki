@@ -11,7 +11,8 @@ which uses the new imglib generic image data container.
 
 
 Instructions for Editing:
-Its a wiki, go for it. Sign up for an account on Fiji.sc to be able to edit. 
+It's a wiki, go for it. Sign up for a github account to be able to edit. If we get spammed, we can restrict it to contributors only...
+
 
 # To Do list for [Coloc 2](http://imagej.net/Coloc_2) plugin:
 
