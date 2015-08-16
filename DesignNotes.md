@@ -52,41 +52,32 @@ https://drive.switch.ch/public.php?service=files&t=7c814b8369803ddbf07279596a518
 ## Standardisation of output format:
 What goes in the PDF (or other format) output file? And how:
 
-1. aaaaaaaaa
 1. Images:
-1.1. Max Projections of both z stack (thumbnails, visual cue as to what image it was)
+  1. Max Projections of both z stack (thumbnails, visual cue as to what image it was)
 	If there is a mask in use, or an ROI, then we should show only those pixels
 	in the max projection images. 
-
-1.2. Mask channel if any: (Max Intensity Projection(MIP)? Average proj? 3D off axis render?)
-
-1.3. 2D histogram / fluorogram / scatterplot 
-
-1.3.1. log scale - fire LUT, 256x256 bins. 
-
-1.3.2. show thresholds and linear regression 
-
-1.4. Coloc map: some options...
-
-1.4.1. average or sum projection of “colocalized” pixels - thumbnail image. 
-
-1.4.2. magenta/green merge, plus coloc map as white overlay:
-All > both thresholds pixels white (255)
-
-1.4.2.1. or can use the mean intensity of the 2 pixel values as greyscale.
+  1. Mask channel if any: (Max Intensity Projection(MIP)? Average proj? 3D off axis render?)
+  1. 2D histogram / fluorogram / scatterplot 
+    1. log scale - fire LUT, 256x256 bins. 
+    1. show thresholds and linear regression 
+  1. Coloc map: some options...
+  1. average or sum projection of “colocalized” pixels - thumbnail image. 
+  1. magenta/green merge, plus coloc map as white overlay:
+    1.All > both thresholds pixels white (255)
+      1. or can use the mean intensity of the 2 pixel values as greyscale.
  
-2. Text:
-2.1. Table of numerical results:
-2.1.1. Pearsons (global)
-2.1.2. Pearsons(coloc, which is Pearsons r for pixels above both thresholds)
-2.1.3. Pearsons below thresholds (approx = 0 means auto thresh method worked.)
-2.2. Table or warnings/checks:
-2.2.1. did auto thresh method work, is Pearsons<thresholds close to zero. 
-2.2.2. % zero zero pixels (should be small?)
-2.2.3. intercept far from 0
-2.2.4. regression slope far from 1 (could cause numeral problems in auto threshold?)
-2.2.5. populations of pixel values for each channel are far from Gaussian distribution?
-2.2.5.1. meaning assumptions for Pearsons r do not hold?
+1. Text:
+  1. Table of numerical results:
+    1. Pearsons (global)
+    1. Pearsons(coloc, which is Pearsons r for pixels above both thresholds)
+    1. Pearsons below thresholds (approx = 0 means auto thresh method worked.)
+  1. Table or warnings/checks:
+    1. did auto thresh method work, is Pearsons<thresholds close to zero. 
+    1. % zero zero pixels (should be small?)
+    1. intercept far from 0
+    1. regression slope far from 1 (could cause numeral problems in auto threshold?)
+    1. populations of pixel values for each channel are far from Gaussian distribution?
+      1. meaning assumptions for Pearsons r do not hold?
 
 ## Standardisation of threshold calculation methods
 Lots of folks want to use manual thresholds, which is dangerous for reasons that are hopefully obvious:
