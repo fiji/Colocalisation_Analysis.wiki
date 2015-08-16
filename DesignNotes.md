@@ -51,6 +51,7 @@ https://drive.switch.ch/public.php?service=files&t=7c814b8369803ddbf07279596a518
 
 ## Standardisation of output format:
 What goes in the PDF (or other format) output file? And how:
+
 1. aaaaaaaaa
 1. Images:
 1.1. Max Projections of both z stack (thumbnails, visual cue as to what image it was)
