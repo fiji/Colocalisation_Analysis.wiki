@@ -56,14 +56,22 @@ What goes in the PDF (or other format) output file? And how:
 1.1. Max Projections of both z stack (thumbnails, visual cue as to what image it was)
 	If there is a mask in use, or an ROI, then we should show only those pixels
 	in the max projection images. 
+
 1.2. Mask channel if any: (Max Intensity Projection(MIP)? Average proj? 3D off axis render?)
+
 1.3. 2D histogram / fluorogram / scatterplot 
+
 1.3.1. log scale - fire LUT, 256x256 bins. 
+
 1.3.2. show thresholds and linear regression 
+
 1.4. Coloc map: some options...
+
 1.4.1. average or sum projection of “colocalized” pixels - thumbnail image. 
+
 1.4.2. magenta/green merge, plus coloc map as white overlay:
 All > both thresholds pixels white (255)
+
 1.4.2.1. or can use the mean intensity of the 2 pixel values as greyscale.
  
 2. Text:
