@@ -1,7 +1,5 @@
 1. What is this document for?
 
-_Moved from [google docs page](https://docs.google.com/document/d/1bEJyXdGyKx4J_G6WlsABpcl3cn-kI5CQs57qU-3Gx7Y), which is replaced by this page from july 2015._
-
 This is a design and discussion doc for [Coloc 2](http://imagej.net/Coloc_2) -  the next generation Colocalization analysis tool for Fiji/imageJ2
 It needs a bunch of tidying up and use of wiki markup....
 
