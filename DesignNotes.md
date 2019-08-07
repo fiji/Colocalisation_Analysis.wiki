@@ -1,4 +1,4 @@
-1. What is this document for?
+## What is this document for?
 
 This is a design and discussion doc for [Coloc 2](http://imagej.net/Coloc_2) -  the next generation Colocalization analysis tool for Fiji/imageJ2
 It needs a bunch of tidying up and use of wiki markup....
